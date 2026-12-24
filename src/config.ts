@@ -45,6 +45,15 @@ export interface Exclusion {
   reason: string;
 }
 
+/** A fact behind the scope, with its source and the date it was checked. */
+export interface ScopeNote {
+  /** The fact, in a sentence: "Koronadal is in South Cotabato's 2nd legislative district." */
+  text: string;
+  source: { label: string; url: string };
+  /** When the source was last checked: "25 December 2026". */
+  checked: string;
+}
+
 export interface PortalConfig {
   /** Stable id, lowercase with hyphens. Sent with citizen reports: "bohol-province". */
   id: string;
@@ -95,6 +104,11 @@ export interface PortalConfig {
     districts?: string[];
     /** Lines removed by hand. Published, with reasons, on the About page. */
     exclude?: Exclusion[];
+    /**
+     * Why the scope is what it is, with a source a reader can check: which
+     * district the place is in, for example. Published on the About page.
+     */
+    notes?: ScopeNote[];
   };
   /**
    * Citizen reports go to one central service on budget.bettergov.ph (not
@@ -131,6 +145,9 @@ export function configProblems(config: PortalConfig): string[] {
   }
   for (const d of districts) {
     if (!d.startsWith('leg:')) problems.push(`district "${d}" should be an id such as "leg:bohol:1st".`);
+  }
+  for (const n of config.scope.notes ?? []) {
+    if (!n.text.trim() || !n.source?.url?.trim() || !n.checked?.trim()) problems.push('a scope note needs text, a source URL and the date it was checked.');
   }
   for (const e of exclude) {
     if (!/^(dpwh|fmr|hfep|nia|gaa):.+/.test(e.key)) problems.push(`exclusion "${e.key}" should be "<program>:<id>" (2027) or "gaa:<family key>" (2020–2026).`);

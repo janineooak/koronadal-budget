@@ -60,7 +60,7 @@ function AboutView({ scope, overview }: { scope: ScopeResult; overview: Overview
           <p>
             {config.siteName} is run by{' '}
             {config.operator.url ? <External href={config.operator.url}>{config.operator.name}</External> : config.operator.name}
-            {config.tagline ? <>: {config.tagline.charAt(0).toLowerCase() + config.tagline.slice(1)}.</> : '.'}
+            .
             {config.notice && <> <strong>{config.notice}</strong></>}
           </p>
         )}
@@ -94,6 +94,18 @@ function AboutView({ scope, overview }: { scope: ScopeResult; overview: Overview
           A line found by more than one question is shown once, with every reason. Searching by name finds titles that spell
           the place out; a project whose title does not name it is found only through its DPWH office.
         </p>
+        {(config.scope.notes?.length ?? 0) > 0 && (
+          <>
+            <h3 className="section-h scope-notes-h">Why this scope</h3>
+            <ul className="plain-list">
+              {config.scope.notes!.map((n) => (
+                <li key={n.text}>
+                  {n.text} <span className="muted">Source: <External href={n.source.url}>{n.source.label}</External>, checked {n.checked}.</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
       <GaaQuestions />

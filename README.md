@@ -91,6 +91,8 @@ scope: {
 - **Exclusions** are for namesakes: `<program>:<id>` for a 2027 line, `gaa:<family key>`
   for a 2020–2026 program (the key is in the CSV). `npm run check -- --verbose` lists the
   2027 lines found only by name under another office, which are the ones to review.
+- **Notes** (`notes`) say why the scope is what it is, each with a source and the date it
+  was checked (which district the place is in, for example). The About page lists them.
 
 Examples for each kind are in [`examples/`](examples): a DEO, a highly urbanised city
 (Quezon City, whose offices are shared), and a municipality (Carmen, Bohol, a name used

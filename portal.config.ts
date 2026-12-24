@@ -6,10 +6,11 @@
  * Koronadal Budget Tracker: a BetterKoronadal.org community project. It is
  * unofficial and is not a City Government of Koronadal website.
  *
- * Scope: every line in the four programs whose title names Koronadal, kept
- * to Region XII. No DPWH office and no district cards yet: the South Cotabato
- * district engineering offices also serve other towns, and the district cards
- * name representatives. Both are left for the maintainer to decide.
+ * Scope: every DPWH line under the South Cotabato 2nd District Engineering
+ * Office, and every line in the four programs whose title names Koronadal,
+ * kept to Region XII. District card: South Cotabato 2nd district only.
+ * Koronadal is in that district under RA 11804 (2022), Sec. 1(b), checked
+ * 25 December 2026 (source in scope.notes, also on the About page).
  */
 import { defineConfig } from './src/config';
 
@@ -23,9 +24,21 @@ export default defineConfig({
   notice: 'Unofficial. Not a City Government of Koronadal website.',
   operator: { name: 'BetterKoronadal.org', url: 'https://betterkoronadal.org' },
   scope: {
-    offices: [],
+    // Every DPWH line listed under this office. It also serves Banga, Tantangan
+    // and the 3rd district's towns, so some of its lines are outside the city.
+    offices: ['South Cotabato 2nd District Engineering Office'],
     places: [{ label: 'Koronadal', region: 'XII' }],
-    districts: [],
+    districts: ['leg:south-cotabato:2nd'],
+    notes: [
+      {
+        text: 'The City of Koronadal is in the 2nd legislative district of South Cotabato, with the municipalities of Banga and Tantangan, from the 2025 elections.',
+        source: {
+          label: 'Republic Act No. 11804 (2022), Section 1(b)',
+          url: 'https://lawphil.net/statutes/repacts/ra2022/ra_11804_2022.html',
+        },
+        checked: '25 December 2026',
+      },
+    ],
     exclude: [
       // Removed by hand: only lines whose own title places them outside Koronadal
       // City. Lines that name Koronadal with no place, or several places, stay in.
