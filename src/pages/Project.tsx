@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import type { Envelope, ProjectDetail, Version } from '../api/types';
-import { DATASET_KEYS, shortNameOf, type DatasetKey } from '../config';
+import { DATASET_KEYS, siteNameOf, type DatasetKey } from '../config';
 import { Await, Disclaimers, External, ReasonTags, StatusChip } from '../components/Bits';
 import { phpDelta, phpFull } from '../lib/format';
 import { usePortal, type Async } from '../lib/portal-context';
@@ -58,7 +58,7 @@ function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
   const { config, overview, scope, client } = usePortal();
   const location = useLocation();
   const p = env.data;
-  useTitle(`${p.title} · ${shortNameOf(config)}`);
+  useTitle(`${p.title} · ${siteNameOf(config)}`);
 
   const ov = overview.status === 'ready' ? overview.value.data : null;
   const program = ov?.datasets.find((d) => d.key === p.dataset);

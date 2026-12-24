@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { KIND_LABELS, shortNameOf } from '../config';
+import { KIND_LABELS, siteNameOf } from '../config';
 import { usePortal } from '../lib/portal-context';
 import { date } from '../lib/format';
 import { NATIONAL_URL, SOURCE_CODE_URL } from '../lib/links';
@@ -54,9 +54,10 @@ export function Masthead() {
           {config.logo && <img src={config.logo} alt="" className="masthead-logo" />}
           <span>
             <span className="masthead-kicker">
-              {KIND_LABELS[config.kind]} <span aria-hidden="true">·</span> Budgets 2020–2027
+              {config.siteName ? config.name : KIND_LABELS[config.kind]} <span aria-hidden="true">·</span> Budgets 2020–2027
             </span>
-            <span className="masthead-name">{config.name}</span>
+            <span className="masthead-name">{config.siteName?.trim() || config.name}</span>
+            {config.tagline && <span className="masthead-tagline">{config.tagline}</span>}
           </span>
         </Link>
         <a className="masthead-with" href="https://bettergov.ph" target="_blank" rel="noopener">
@@ -84,6 +85,12 @@ export function Masthead() {
         </div>
       </nav>
     </header>
+    {config.notice && (
+      // For a portal the LGU does not run: says so on every page.
+      <p className="portal-notice" role="note">
+        <span className="page portal-notice-inner">{config.notice}</span>
+      </p>
+    )}
     </>
   );
 }
@@ -98,12 +105,13 @@ export function Footer() {
           Source: NEP FY 2027 and House Bill 10858 · via the BetterGov.ph Budget API
           {meta && <> · data built {date(meta.built_at)}</>}
         </p>
+        {config.notice && <p className="footer-notice"><strong>{config.notice}</strong></p>}
         {meta && <p className="footer-notice">{meta.notice}</p>}
         <ul className="footer-links">
           <li>
             <span className="label">This portal</span>
             <span>
-              {shortNameOf(config)}, run by{' '}
+              {siteNameOf(config)}, run by{' '}
               {config.operator.url ? (
                 <a href={config.operator.url} target="_blank" rel="noopener">{config.operator.name}</a>
               ) : (

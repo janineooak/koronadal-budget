@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import type { DistrictCard, DistrictOffice, Envelope } from '../api/types';
 import { GAA_YEARS } from '../api/types';
-import { shortNameOf } from '../config';
+import { shortNameOf, siteNameOf } from '../config';
 import { Await, Disclaimers, External } from '../components/Bits';
 import { PageHead } from '../components/Chrome';
 import { downloadText } from '../lib/csv';
@@ -25,7 +25,7 @@ const LAST = GAA_YEARS[GAA_YEARS.length - 1];
 export default function Enacted() {
   const { config, client, districts } = usePortal();
   const name = shortNameOf(config);
-  useTitle(`Enacted budgets ${FIRST}–${LAST} · ${name}`);
+  useTitle(`Enacted budgets ${FIRST}–${LAST} · ${siteNameOf(config)}`);
   const places = config.scope.places ?? [];
 
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);

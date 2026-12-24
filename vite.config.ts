@@ -7,8 +7,9 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 
 /** The portal's name and description in the HTML itself, for link previews and search engines. */
 function portalHtml(api: string): Plugin {
-  const title = `${portal.name} · FY 2027 budget projects`;
-  const description = `Every FY 2027 project for ${shortNameOf(portal)} in the NEP and the House bill (House Bill 10858), with the source page for each, and the enacted budgets 2020–2026. Data from the BetterGov.ph Budget API.`;
+  const siteName = portal.siteName?.trim() || portal.name;
+  const title = portal.siteName ? `${siteName} · ${portal.name} budget projects` : `${portal.name} · FY 2027 budget projects`;
+  const description = `Every FY 2027 project for ${shortNameOf(portal)} in the NEP and the House bill (House Bill 10858), with the source page for each, and the enacted budgets 2020–2026. Data from the BetterGov.ph Budget API.${portal.notice ? ` ${portal.notice}` : ''}`;
   const url = portal.siteUrl
     ? `<link rel="canonical" href="${escape(portal.siteUrl)}" />\n    <meta property="og:url" content="${escape(portal.siteUrl)}" />`
     : '';
@@ -17,7 +18,7 @@ function portalHtml(api: string): Plugin {
     transformIndexHtml: (html) =>
       html
         .replaceAll('%PORTAL_TITLE%', escape(title))
-        .replaceAll('%PORTAL_NAME%', escape(portal.name))
+        .replaceAll('%PORTAL_NAME%', escape(siteName))
         .replaceAll('%PORTAL_DESCRIPTION%', escape(description))
         .replaceAll('%PORTAL_API%', escape(api))
         .replaceAll('%PORTAL_URL_META%', url),

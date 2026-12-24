@@ -53,6 +53,19 @@ export interface PortalConfig {
   name: string;
   /** Short form for headings: "Bohol". Defaults to `name`. */
   shortName?: string;
+  /**
+   * The site's own name, when it is not the LGU's: "Koronadal Budget Tracker".
+   * Shown in the masthead, the footer and page titles. Without it the portal
+   * goes by `name`.
+   */
+  siteName?: string;
+  /** A short line under the site name in the masthead: "A BetterKoronadal.org community project". */
+  tagline?: string;
+  /**
+   * A notice on every page, under the masthead, and on the About page. For a
+   * portal the LGU does not run: "Unofficial. Not a City Government of Koronadal website."
+   */
+  notice?: string;
   /** Who runs this copy of the portal. Shown in the footer. */
   operator: { name: string; url?: string; email?: string };
   /** Optional logo: a path under public/ ("/brand/lgu-seal.png") or a URL. */
@@ -128,4 +141,9 @@ export function configProblems(config: PortalConfig): string[] {
 
 export function shortNameOf(config: PortalConfig): string {
   return config.shortName?.trim() || config.name;
+}
+
+/** The name for page titles and the footer: `siteName`, else the short name. */
+export function siteNameOf(config: PortalConfig): string {
+  return config.siteName?.trim() || shortNameOf(config);
 }
