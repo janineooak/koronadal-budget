@@ -45,6 +45,15 @@ export interface Exclusion {
   reason: string;
 }
 
+/** A fact behind the scope, with its source and the date it was checked. */
+export interface ScopeNote {
+  /** The fact, in a sentence: "Koronadal is in South Cotabato's 2nd legislative district." */
+  text: string;
+  source: { label: string; url: string };
+  /** When the source was last checked: "25 December 2026". */
+  checked: string;
+}
+
 export interface PortalConfig {
   /** Stable id, lowercase with hyphens. Sent with citizen reports: "bohol-province". */
   id: string;
@@ -53,6 +62,19 @@ export interface PortalConfig {
   name: string;
   /** Short form for headings: "Bohol". Defaults to `name`. */
   shortName?: string;
+  /**
+   * The site's own name, when it is not the LGU's: "Koronadal Budget Tracker".
+   * Shown in the masthead, the footer and page titles. Without it the portal
+   * goes by `name`.
+   */
+  siteName?: string;
+  /** A short line under the site name in the masthead: "A BetterKoronadal.org community project". */
+  tagline?: string;
+  /**
+   * A notice on every page, under the masthead, and on the About page. For a
+   * portal the LGU does not run: "Unofficial. Not a City Government of Koronadal website."
+   */
+  notice?: string;
   /** Who runs this copy of the portal. Shown in the footer. */
   operator: { name: string; url?: string; email?: string };
   /** Optional logo: a path under public/ ("/brand/lgu-seal.png") or a URL. */
@@ -82,6 +104,11 @@ export interface PortalConfig {
     districts?: string[];
     /** Lines removed by hand. Published, with reasons, on the About page. */
     exclude?: Exclusion[];
+    /**
+     * Why the scope is what it is, with a source a reader can check: which
+     * district the place is in, for example. Published on the About page.
+     */
+    notes?: ScopeNote[];
   };
   /**
    * Citizen reports go to one central service on budget.bettergov.ph (not
@@ -119,6 +146,9 @@ export function configProblems(config: PortalConfig): string[] {
   for (const d of districts) {
     if (!d.startsWith('leg:')) problems.push(`district "${d}" should be an id such as "leg:bohol:1st".`);
   }
+  for (const n of config.scope.notes ?? []) {
+    if (!n.text.trim() || !n.source?.url?.trim() || !n.checked?.trim()) problems.push('a scope note needs text, a source URL and the date it was checked.');
+  }
   for (const e of exclude) {
     if (!/^(dpwh|fmr|hfep|nia|gaa):.+/.test(e.key)) problems.push(`exclusion "${e.key}" should be "<program>:<id>" (2027) or "gaa:<family key>" (2020–2026).`);
     if (!e.reason.trim()) problems.push(`exclusion "${e.key}" needs a reason; readers see it.`);
@@ -128,4 +158,9 @@ export function configProblems(config: PortalConfig): string[] {
 
 export function shortNameOf(config: PortalConfig): string {
   return config.shortName?.trim() || config.name;
+}
+
+/** The name for page titles and the footer: `siteName`, else the short name. */
+export function siteNameOf(config: PortalConfig): string {
+  return config.siteName?.trim() || shortNameOf(config);
 }

@@ -1,3 +1,16 @@
+# Koronadal Budget Tracker
+
+**A BetterKoronadal.org community project. Unofficial. Not a City Government of Koronadal website.**
+
+This repository is a fork of BetterGov.ph's
+[transparency-portal](https://github.com/bettergovph/transparency-portal), set up for the
+City of Koronadal, South Cotabato (Region XII). Every figure comes from the public
+BetterGov.ph Budget API. The scope and the lines removed by hand, each with a reason, are in
+[`portal.config.ts`](portal.config.ts) and on the site's About page. The rest of this
+README is the kit's own.
+
+---
+
 # Transparency Portal
 
 A small, forkable website that shows citizens **every FY 2027 budget project** for one
@@ -78,6 +91,8 @@ scope: {
 - **Exclusions** are for namesakes: `<program>:<id>` for a 2027 line, `gaa:<family key>`
   for a 2020–2026 program (the key is in the CSV). `npm run check -- --verbose` lists the
   2027 lines found only by name under another office, which are the ones to review.
+- **Notes** (`notes`) say why the scope is what it is, each with a source and the date it
+  was checked (which district the place is in, for example). The About page lists them.
 
 Examples for each kind are in [`examples/`](examples): a DEO, a highly urbanised city
 (Quezon City, whose offices are shared), and a municipality (Carmen, Bohol, a name used
@@ -135,7 +150,10 @@ for each:
 | Netlify | Import the repo; `netlify.toml` has the build and the redirect |
 | Anything else | Serve `dist/` and send unknown paths to `/index.html` |
 
-Set `siteUrl` in the config for link previews. Set `VITE_API_BASE` only to point at a
+Set `siteUrl` in the config for link previews. A portal the LGU does not run can set
+`siteName`, `tagline` and `notice` (for example "Unofficial. Not a City Government of
+Koronadal website."): the notice is printed under the masthead on every page, in the
+footer and on the About page. Set `VITE_API_BASE` only to point at a
 different API host (a staging copy, for example). More in [docs/deploy.md](docs/deploy.md).
 
 ## Poster

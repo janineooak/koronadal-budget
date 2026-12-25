@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Disclaimer, Overview } from '../api/types';
-import { shortNameOf } from '../config';
+import { shortNameOf, siteNameOf } from '../config';
 import { Await, Disclaimers, External } from '../components/Bits';
 import { PageHead } from '../components/Chrome';
 import { count, date, plural } from '../lib/format';
@@ -24,7 +24,7 @@ const READING_RULES = [
 
 export default function About() {
   const { scope, overview, config } = usePortal();
-  useTitle(`About the data · ${shortNameOf(config)}`);
+  useTitle(`About the data · ${siteNameOf(config)}`);
   return (
     <main className="page main">
       <Await state={scope} what="the portal’s queries">
@@ -56,6 +56,14 @@ function AboutView({ scope, overview }: { scope: ScopeResult; overview: Overview
           Every figure comes from the BetterGov.ph Budget API, which sets the House bill against the NEP project by project.
           This portal asks the API the questions below and shows every line it gets back.
         </p>
+        {config.siteName && (
+          <p>
+            {config.siteName} is run by{' '}
+            {config.operator.url ? <External href={config.operator.url}>{config.operator.name}</External> : config.operator.name}
+            .
+            {config.notice && <> <strong>{config.notice}</strong></>}
+          </p>
+        )}
       </PageHead>
 
       <section className="section" aria-labelledby="q-h">
@@ -86,6 +94,18 @@ function AboutView({ scope, overview }: { scope: ScopeResult; overview: Overview
           A line found by more than one question is shown once, with every reason. Searching by name finds titles that spell
           the place out; a project whose title does not name it is found only through its DPWH office.
         </p>
+        {(config.scope.notes?.length ?? 0) > 0 && (
+          <>
+            <h3 className="section-h scope-notes-h">Why this scope</h3>
+            <ul className="plain-list">
+              {config.scope.notes!.map((n) => (
+                <li key={n.text}>
+                  {n.text} <span className="muted">Source: <External href={n.source.url}>{n.source.label}</External>, checked {n.checked}.</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
       <GaaQuestions />
